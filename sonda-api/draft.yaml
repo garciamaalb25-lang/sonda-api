@@ -1,0 +1,81 @@
+models:
+  Zone:
+    name: string
+    province: string
+    latitude: decimal:10,7
+    longitude: decimal:10,7
+  License:
+    number: string
+    type: string
+    region: string
+    issue_date: date
+    expiration_date: date
+    valid: boolean
+    user_id: id:user
+  Forecast:
+    date: date
+    visibility: decimal:5,2
+    visibility_level: string
+    water_temperature: decimal:4,1
+    air_temperature: decimal:4,1
+    wind_speed: decimal:5,2
+    wind_direction: string
+    wave_height: decimal:4,2
+    suitable: boolean
+    zone_id: id:zone
+  Tide:
+    type: string
+    time: time
+    height: decimal:4,2
+    forecast_id: id:forecast
+  Spot:
+    name: string
+    latitude: decimal:10,7
+    longitude: decimal:10,7
+    bottom_type: string
+    min_depth: decimal:5,2
+    max_depth: decimal:5,2
+    legal_status: string
+    validated: boolean
+    access_type: string
+    description: text nullable
+    species: text nullable
+    zone_id: id:zone
+    user_id: id:user
+  SeaReport:
+    date: date
+    visibility: decimal:5,2
+    water_temperature: decimal:4,1
+    wind_direction: string
+    wave_height: decimal:4,2
+    comment: text nullable
+    zone_id: id:zone
+    spot_id: id:spot
+    user_id: id:user
+  Meetup:
+    title: string
+    date_time: datetime
+    max_participants: integer
+    min_level: string
+    status: string
+    meeting_point: string
+    description: text nullable
+    spot_id: id:spot
+    user_id: id:user
+  MeetupParticipant:
+    meetup_id: id:meetup
+    user_id: id:user
+  Ad:
+    title: string
+    description: text nullable
+    category: string
+    brand: string nullable
+    price: decimal:8,2
+    condition: string
+    city: string
+    main_photo_url: string nullable
+    status: string
+    user_id: id:user
+  AdPhoto:
+    url: string
+    ad_id: id:ad
