@@ -40,4 +40,14 @@ class Zone extends Model
     {
         return $this->hasMany(Forecast::class);
     }
+
+    public function spots(): HasMany
+    {
+        return $this->hasMany(Spot::class);
+    }
+
+    public function seaReports(): HasMany
+    {
+        return $this->hasMany(SeaReport::class);
+    }
 }
