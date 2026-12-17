@@ -73,4 +73,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Meetup::class, 'meetup_participants');
     }
+
+    public function ads(): HasMany
+    {
+        return $this->hasMany(Ad::class);
+    }
 }
