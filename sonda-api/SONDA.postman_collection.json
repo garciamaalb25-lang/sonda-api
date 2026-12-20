@@ -1,0 +1,1746 @@
+{
+  "info": {
+    "_postman_id": "7ee646f0-e4a4-4bf8-b556-fb4b50aef29e",
+    "name": "SONDA API",
+    "description": "Colección para probar los endpoints de la API de SONDA. 1) Ejecutar Auth > Login (admin) para guardar el token. 2) Probar el resto de carpetas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/register",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alumno SONDA\",\n  \"email\": \"alumno@sonda.test\",\n  \"password\": \"12345678\",\n  \"password_confirmation\": \"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('TOKEN', json.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/login",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Usuario administrador creado por el seeder. Guarda el token en la variable TOKEN."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('TOKEN', json.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Usuario autenticado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/user",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/logout",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Zonas",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/zones",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "zones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/zones/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "zones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/zones",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "zones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Costa de Huelva\",\n  \"province\": \"Huelva\",\n  \"latitude\": 37.2614,\n  \"longitude\": -6.9447\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/zones/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "zones",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Costa de Huelva\",\n  \"province\": \"Huelva\",\n  \"latitude\": 37.2614,\n  \"longitude\": -6.9447\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/zones/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "zones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Previsiones",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/forecasts",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "forecasts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/forecasts/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "forecasts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/forecasts",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "forecasts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-20\",\n  \"visibility\": 12.5,\n  \"visibility_level\": \"media\",\n  \"water_temperature\": 17.5,\n  \"air_temperature\": 21.0,\n  \"wind_speed\": 8.4,\n  \"wind_direction\": \"SO\",\n  \"wave_height\": 0.6,\n  \"suitable\": true,\n  \"zone_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/forecasts/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "forecasts",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-20\",\n  \"visibility\": 12.5,\n  \"visibility_level\": \"media\",\n  \"water_temperature\": 17.5,\n  \"air_temperature\": 21.0,\n  \"wind_speed\": 8.4,\n  \"wind_direction\": \"SO\",\n  \"wave_height\": 0.6,\n  \"suitable\": true,\n  \"zone_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/forecasts/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "forecasts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Mareas",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/tides",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "tides"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/tides/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "tides",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/tides",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "tides"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"pleamar\",\n  \"time\": \"14:35\",\n  \"height\": 3.2,\n  \"forecast_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/tides/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "tides",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"pleamar\",\n  \"time\": \"14:35\",\n  \"height\": 3.2,\n  \"forecast_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/tides/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "tides",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Licencias",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/licenses",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "licenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/licenses/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "licenses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/licenses",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "licenses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"AND-2026-001\",\n  \"type\": \"submarina\",\n  \"region\": \"Andalucía\",\n  \"issue_date\": \"2026-01-10\",\n  \"expiration_date\": \"2029-01-10\",\n  \"valid\": true,\n  \"user_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/licenses/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "licenses",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"AND-2026-001\",\n  \"type\": \"submarina\",\n  \"region\": \"Andalucía\",\n  \"issue_date\": \"2026-01-10\",\n  \"expiration_date\": \"2029-01-10\",\n  \"valid\": true,\n  \"user_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/licenses/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "licenses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/users",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/users/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/users",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nuevo usuario\",\n  \"email\": \"nuevo@sonda.test\",\n  \"password\": \"12345678\",\n  \"role\": \"user\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/users/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario editado\",\n  \"role\": \"guest\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/users/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Spots",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/spots",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "spots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/spots/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "spots",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/spots",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "spots"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cala del Moro\",\n  \"latitude\": 37.1,\n  \"longitude\": -6.9,\n  \"bottom_type\": \"roca\",\n  \"min_depth\": 2,\n  \"max_depth\": 18,\n  \"legal_status\": \"permitido\",\n  \"validated\": false,\n  \"access_type\": \"orilla\",\n  \"description\": \"Acceso por pista de tierra\",\n  \"species\": \"dorada, sargo\",\n  \"zone_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/spots/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "spots",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cala del Moro\",\n  \"latitude\": 37.1,\n  \"longitude\": -6.9,\n  \"bottom_type\": \"roca\",\n  \"min_depth\": 2,\n  \"max_depth\": 18,\n  \"legal_status\": \"permitido\",\n  \"validated\": false,\n  \"access_type\": \"orilla\",\n  \"description\": \"Acceso por pista de tierra\",\n  \"species\": \"dorada, sargo\",\n  \"zone_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/spots/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "spots",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reportes del mar",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/sea-reports",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "sea-reports"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/sea-reports/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "sea-reports",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/sea-reports",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "sea-reports"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-20\",\n  \"visibility\": 10,\n  \"water_temperature\": 16.5,\n  \"wind_direction\": \"N\",\n  \"wave_height\": 0.4,\n  \"comment\": \"Agua clara por la mañana\",\n  \"zone_id\": 1,\n  \"spot_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/sea-reports/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "sea-reports",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-20\",\n  \"visibility\": 10,\n  \"water_temperature\": 16.5,\n  \"wind_direction\": \"N\",\n  \"wave_height\": 0.4,\n  \"comment\": \"Agua clara por la mañana\",\n  \"zone_id\": 1,\n  \"spot_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/sea-reports/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "sea-reports",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Quedadas",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Salida de fin de semana\",\n  \"date_time\": \"2027-01-10 09:00:00\",\n  \"max_participants\": 6,\n  \"min_level\": \"intermedio\",\n  \"status\": \"abierta\",\n  \"meeting_point\": \"Aparcamiento del puerto\",\n  \"description\": \"Salida en grupo\",\n  \"spot_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Salida de fin de semana\",\n  \"date_time\": \"2027-01-10 09:00:00\",\n  \"max_participants\": 6,\n  \"min_level\": \"intermedio\",\n  \"status\": \"abierta\",\n  \"meeting_point\": \"Aparcamiento del puerto\",\n  \"description\": \"Salida en grupo\",\n  \"spot_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apuntarse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups/1/join",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups",
+                "1",
+                "join"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Salirse",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/meetups/1/leave",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "meetups",
+                "1",
+                "leave"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Anuncios",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ads",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ads"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ads/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ads",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ads",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ads"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Neopreno 5mm\",\n  \"description\": \"Poco uso\",\n  \"category\": \"neopreno\",\n  \"brand\": \"Cressi\",\n  \"price\": 80,\n  \"condition\": \"como nuevo\",\n  \"city\": \"Sevilla\",\n  \"main_photo_url\": \"https://example.com/foto.jpg\",\n  \"status\": \"activo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ads/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ads",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Neopreno 5mm\",\n  \"description\": \"Poco uso\",\n  \"category\": \"neopreno\",\n  \"brand\": \"Cressi\",\n  \"price\": 80,\n  \"condition\": \"como nuevo\",\n  \"city\": \"Sevilla\",\n  \"main_photo_url\": \"https://example.com/foto.jpg\",\n  \"status\": \"activo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ads/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ads",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fotos de anuncio",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ad-photos",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ad-photos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ad-photos/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ad-photos",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ad-photos",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ad-photos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com/foto2.jpg\",\n  \"ad_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ad-photos/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ad-photos",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com/foto3.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/ad-photos/1",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "ad-photos",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_BASE_URL",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "TOKEN",
+      "value": ""
+    }
+  ]
+}
