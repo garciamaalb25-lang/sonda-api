@@ -13,7 +13,7 @@ class AdPhotoFactory extends Factory
     public function definition(): array
     {
         return [
-            'url' => fake()->imageUrl(),
+            'url' => 'https://picsum.photos/seed/'.fake()->numberBetween(1, 1000).'/640/480',
             'ad_id' => Ad::factory(),
         ];
     }

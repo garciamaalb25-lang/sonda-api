@@ -20,7 +20,7 @@ class AdFactory extends Factory
             'price' => fake()->randomFloat(2, 5, 500),
             'condition' => fake()->randomElement(['nuevo', 'como nuevo', 'usado']),
             'city' => fake()->city(),
-            'main_photo_url' => fake()->imageUrl(),
+            'main_photo_url' => 'https://picsum.photos/seed/'.fake()->numberBetween(1, 1000).'/640/480',
             'status' => fake()->randomElement(['activo', 'reservado', 'vendido']),
             'user_id' => User::factory(),
         ];
